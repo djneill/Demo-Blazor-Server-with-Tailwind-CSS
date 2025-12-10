@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "watch": "tailwindcss -i wwwroot/css/input.css -o wwwroot/css/output.css --watch",
+    "build": "tailwindcss --input wwwroot/css/input.css --output wwwroot/css/output.css --minify"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.17",
+    "tailwindcss": "^4.1.17"
+  }
+}

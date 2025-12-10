@@ -1,0 +1,40 @@
+﻿<div class="h-14 bg-gray-900/40 flex items-center px-3">
+    <a class="text-lg font-semibold text-white no-underline" href="">BlazorServerMessageWall</a>
+    <button title="Navigation menu" class="ml-auto bg-white/10 p-2 rounded md:hidden" @onclick="ToggleNavMenu">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 16h16"></path>
+        </svg>
+    </button>
+</div>
+
+<div class="@NavMenuCssClass overflow-y-auto md:block" style="height: calc(100vh - 3.5rem);">
+    <nav class="flex flex-col">
+        <div class="px-3 pb-2 pt-4">
+            <NavLink class="flex items-center h-12 px-3 text-gray-300 rounded hover:bg-white/10 hover:text-white no-underline" href="" Match="NavLinkMatch.All">
+                <span class="oi oi-home mr-3" aria-hidden="true"></span> Home
+            </NavLink>
+        </div>
+        <div class="px-3 pb-2">
+            <NavLink class="flex items-center h-12 px-3 text-gray-300 rounded hover:bg-white/10 hover:text-white no-underline" href="messagewall">
+                <span class="oi oi-envelope-open mr-3" aria-hidden="true"></span> Message Wall
+            </NavLink>
+        </div>
+        @* <div class="px-3 pb-2">
+            <NavLink class="flex items-center h-12 px-3 text-gray-300 rounded hover:bg-white/10 hover:text-white" href="counter">
+                <span class="oi oi-plus mr-3" aria-hidden="true"></span> Counter
+            </NavLink>
+        </div>
+         *@
+    </nav>
+</div>
+
+@code {
+    private bool collapseNavMenu = true;
+
+    private string? NavMenuCssClass => collapseNavMenu ? "hidden" : null;
+
+    private void ToggleNavMenu()
+    {
+        collapseNavMenu = !collapseNavMenu;
+    }
+}
